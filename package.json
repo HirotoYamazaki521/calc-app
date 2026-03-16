@@ -1,0 +1,13 @@
+{
+  "name": "calc-app",
+  "version": "1.0.0",
+  "description": "Simple CLI calculator app",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest",
+    "start": "node src/index.js"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
