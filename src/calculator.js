@@ -12,14 +12,19 @@ function multiply(a, b) {
 
 function divide(a, b) {
   if (b === 0) {
-    throw new Error('Division by zero');
+    throw new Error("Division by zero");
   }
   return a / b;
+}
+
+function power(a, b) {
+  return a ** b;
 }
 
 module.exports = {
   add,
   subtract,
   multiply,
-  divide
+  divide,
+  power,
 };
