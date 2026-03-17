@@ -1,9 +1,9 @@
-const { add, subtract, multiply, divide } = require('./calculator');
+const { add, subtract, multiply, divide, power } = require('./calculator');
 
 const args = process.argv.slice(2);
 if (args.length !== 3) {
   console.log('Usage: node src/index.js <num1> <operator> <num2>');
-  console.log('Operators: +, -, *, /');
+  console.log('Operators: +, -, *, /, **');
   process.exit(1);
 }
 
@@ -25,6 +25,9 @@ try {
       break;
     case '/':
       result = divide(num1, num2);
+      break;
+    case '**':
+      result = power(num1, num2);
       break;
     default:
       throw new Error('Invalid operator');

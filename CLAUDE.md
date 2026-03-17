@@ -1,63 +1,44 @@
 # プロジェクトルール
 
-このリポジトリの詳細なコーディング/テスト/運用ルールは、
-`.claude/rules/` 配下の各ファイルを参照してください。
+詳細なコーディング/テスト/運用ルールは `.claude/rules/` 配下の各ファイルを参照してください。
+
+## アーキテクチャ概要
+
+| レイヤー | パス | 役割 |
+| --- | --- | --- |
+| コアロジック | `src/calculator.js` | 純粋関数、副作用なし |
+| APIレイヤー | `src/api/` | ExpressルーターによるREST API |
+| Webサーバー | `src/server.js` | Express本体、静的ファイル配信 |
+| フロントエンド | `public/` | Vanilla JS静的ファイル |
+| CLI | `src/index.js` | コマンドラインインターフェース |
+
+## rules/ 適用範囲
+
+| パス | ルールファイル |
+| --- | --- |
+| `src/**/*` | `.claude/rules/code-style.md` |
+| `src/api/**/*` | `.claude/rules/api.md`（code-style.mdと併用） |
+| `test/**/*` | `.claude/rules/testing.md` |
+| `public/**/*` | `.claude/rules/frontend.md` |
+| (全体) | `.claude/rules/commands.md` |
+| (全体) | `.claude/rules/change-summary.md` |
 
 ## ワークフロー
+
 - ブランチ名は `feature/xxx` または `fix/xxx` の形式にする
+- 実装完了後、`CHANGE_SUMMARY.md` を生成してコミットメッセージ/PR説明に使う（`.claude/rules/change-summary.md` 参照）
 
-## Pull Request作成時
-実装完了後、以下の手順でPRを作成してください：
+## Pull Request 作成手順
 
-### 1. PR説明文の自動生成
 ```bash
-# コミット履歴と変更内容を取得して説明文生成
+# 1. 変更サマリーを生成
+# Claude Code に「変更サマリーを作って」と依頼 → CHANGE_SUMMARY.md が生成される
+
+# 2. PR 説明文スクリプトを実行（git log / diff を自動収集）
 ./scripts/generate-pr-description.sh
-# または手動で以下のコマンドを実行
-git log --oneline origin/main..HEAD > commits.txt
-git diff --stat origin/main > changes.txt
-# Claude Codeに「PR説明文を生成してください」と依頼
+
+# 3. GitHub CLI で PR 作成
+gh pr create --body-file pr-description.md
 ```
 
-### 2. GitHub CLIでのPR作成（推奨）
-```bash
-# 生成された説明文ファイルを使ってPR作成
-gh pr create --title "Add power function" --body-file pr-description.md --label enhancement
-
-# またはインタラクティブモード
-gh pr create
-```
-
-### 3. 生成するMarkdownテンプレート
-```markdown
-## 概要
-[機能の簡単な説明 - 1行]
-
-## 変更内容
-- [変更点1 - 具体的に]
-- [変更点2 - 具体的に]
-
-## コミット履歴
-```
-[ここに `git log --oneline origin/main..HEAD` の結果を貼り付け]
-```
-
-## 変更ファイル
-```
-[ここに `git diff --stat origin/main` の結果を貼り付け]
-```
-
-## テスト結果
-- [ ] すべてのテストが通っていることを確認
-- [ ] 新機能のテストを追加済み
-- [ ] エッジケースをテスト済み
-
-## 確認事項
-- [ ] コードレビュー依頼済み
-- [ ] ドキュメント更新済み
-- [ ] 破壊的変更なし
-```
-
-### 自動化スクリプトの使用
-プロジェクトルートに `scripts/generate-pr-description.sh` を配置し、PR作成前に実行してください。
-> コマンドや実行手順などの運用ルールは、`.claude/rules/commands.md` を参照してください。
+> 各コマンドの詳細は `.claude/rules/commands.md` を参照してください。
