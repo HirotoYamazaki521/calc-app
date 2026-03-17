@@ -76,7 +76,7 @@ dist
 
 # Gatsby files
 .cache/
-public
+# public  ← このプロジェクトでは public/ をフロントエンドとして使用するためコメントアウト
 
 # Storybook build outputs
 .out
@@ -85,6 +85,10 @@ public
 # Temporary folders
 tmp/
 temp/
+
+# Local working files (not to be committed)
+CHANGE_SUMMARY.md
+pr-description.md
 
 # Logs
 logs
